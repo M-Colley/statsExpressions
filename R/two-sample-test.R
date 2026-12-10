@@ -124,6 +124,14 @@ two_sample_test <- function(
 
     ez_df <- tidy_model_parameters(effect_model, keep = "AKP")
     stats_df <- tidy_model_parameters(test_model)
+
+    # `WRS2::yuen()` reports the absolute value of the statistic, so restore the
+    # sign from the trimmed-mean difference (first level minus second level),
+    # as done by `t.test()` and `yuend()`
+    if (!paired) {
+      stats_df$statistic <- abs(stats_df$statistic) *
+        (if (test_model$diff < 0) -1 else 1)
+    }
   }
 
   if (type != "bayes") {

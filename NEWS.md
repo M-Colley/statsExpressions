@@ -1,5 +1,10 @@
 # statsExpressions 2.2.2.9000
 
+- `two_sample_test()` with `type = "robust"` and `paired = FALSE` now reports
+  the sign of Yuen's *t* statistic. `WRS2::yuen()` returns its absolute value,
+  so the statistic had a positive sign even when the first group had the
+  smaller trimmed mean, which disagreed with the sign of the effect size.
+
 - `pairwise_contingency_table()` now uses Pearson's chi-squared tests instead
   of Fisher's exact tests, so its *p*-values differ from earlier versions.
   Fisher's exact test fails for many moderately large tables, while the

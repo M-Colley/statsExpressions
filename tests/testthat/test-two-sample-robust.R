@@ -37,3 +37,23 @@ patrick::with_parameters_test_that(
     digits = c(4L, 3L, 3L, 4L)
   )
 )
+
+test_that("Yuen's t statistic has the sign of the trimmed-mean difference", {
+  set.seed(1)
+  df <- data.frame(
+    y = c(rnorm(20), rnorm(20) + 1),
+    x = factor(rep(c("a", "b"), each = 20L))
+  )
+  res <- two_sample_test(df, x, y, type = "robust")
+  res_rev <- two_sample_test(
+    transform(df, x = factor(x, levels = c("b", "a"))),
+    x,
+    y,
+    type = "robust"
+  )
+
+  expect_lt(res$statistic, 0)
+  expect_gt(res_rev$statistic, 0)
+  expect_equal(res$statistic, -res_rev$statistic)
+  expect_equal(res$p.value, res_rev$p.value)
+})

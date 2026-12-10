@@ -93,7 +93,7 @@
       # A tibble: 1 x 10
         statistic df.error p.value
             <dbl>    <dbl>   <dbl>
-      1     0.452     13.8   0.658
+      1    -0.452     13.8   0.658
         method                                              
         <chr>                                               
       1 Yuen's test on trimmed means for independent samples
@@ -110,8 +110,9 @@
       df[["expression"]]
     Output
       [[1]]
-      list(italic("t")["Yuen"] * "(" * 13.8476 * ")" == "0.4521", italic(p) == 
-          "0.6582", widehat(delta)["R"]^"AKP" == "-0.3583", CI["90%"] ~ 
-          "[" * "-7.1637", "0.4061" * "]", italic("n")["obs"] == "29")
+      list(italic("t")["Yuen"] * "(" * 13.8476 * ")" == "-0.4521", 
+          italic(p) == "0.6582", widehat(delta)["R"]^"AKP" == "-0.3583", 
+          CI["90%"] ~ "[" * "-7.1637", "0.4061" * "]", italic("n")["obs"] == 
+              "29")
       
 
